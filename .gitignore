@@ -1,0 +1,19 @@
+--- SECURITY ---
+
+This is the most important line.
+
+It tells Git to ignore your secret API key file.
+
+backend/.env
+
+--- PYTHON ---
+
+This ignores the entire virtual environment folder,
+
+which contains all your downloaded libraries.
+
+backend/venv/
+
+This ignores the cache files that Python creates.
+
+backend/pycache/

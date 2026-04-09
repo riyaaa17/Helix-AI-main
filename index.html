@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helix AI Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-300 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Login Screen -->
+    <div id="login-screen" class="w-full max-w-md h-auto glass-container rounded-xl shadow-2xl shadow-blue-500/10 p-8">
+        <h1 class="text-3xl font-console text-white text-center mb-2">HELIX <span class="text-blue-400">AI</span></h1>
+        <p class="text-center text-gray-400 mb-6">[SECURE ACCESS CONSOLE]</p>
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label for="login-id" class="font-console text-blue-300 text-sm">[OPERATOR_ID]</label>
+                <input type="text" id="login-id" class="w-full bg-gray-900 border border-gray-700 rounded mt-1 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+            </div>
+            <div>
+                <label for="login-code" class="font-console text-blue-300 text-sm">[ACCESS_CODE]</label>
+                <input type="password" id="login-code" class="w-full bg-gray-900 border border-gray-700 rounded mt-1 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+            </div>
+            <button type="submit" class="w-full font-console text-lg bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">[AUTHORIZE]</button>
+        </form>
+        <p id="login-error" class="hidden text-center text-red-400 font-console mt-4">[LOGIN FAILED: CHECK CREDENTIALS]</p>
+    </div>
+
+    <!-- Main container -->
+    <div id="chat-console" class="w-full max-w-7xl h-[90vh] glass-container rounded-xl shadow-2xl shadow-blue-500/10 flex-col overflow-hidden relative hidden">
+        <div class="flex-1 flex flex-col min-h-0"> 
+            <header class="border-b border-gray-700 p-4 flex justify-between items-center">
+                <h1 class="text-2xl font-console text-white">HELIX <span class="text-blue-400">AI</span></h1>
+                <button id="assistant-button" class="font-console text-sm bg-gray-700 text-blue-300 px-4 py-1 rounded hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">[ASSISTANT]</button>
+            </header>
+            <main id="chat-log" class="flex-1 p-4 overflow-y-auto space-y-4">
+                <div class="message-entry">
+                    <div class="flex items-start space-x-2">
+                        <span class="text-sky-400 font-medium">[Helix_AI]:</span>
+                        <p class="flex-1 pt-0.5">Hello, I'm Helix AI, an *Explainable* AI. My functions are dedicated to providing information on medical and genomic topics, and I will explain the reasoning for my answers.</p>
+                    </div>
+                </div>
+            </main>
+            <div id="loading-indicator" class="hidden p-4 flex items-center space-x-2 text-sm text-gray-400">
+                <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-400"></div>
+                <span>[Querying network... Standby.]</span>
+            </div>
+            <footer class="border-t border-gray-700 p-4">
+                <form id="chat-form" class="flex items-center space-x-3">
+                    <span class="text-blue-400 font-console">&gt;</span>
+                    <input type="text" id="user-input" placeholder="Type your medical/genomic query... (e.g., What is CRISPR?)" class="flex-1 bg-transparent border-none text-white focus:outline-none focus:ring-0 placeholder-gray-500" autocomplete="off" />
+                    <div class="blinking-cursor"></div>
+                    <button type="submit" class="font-console text-sm bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">[EXECUTE]</button>
+                </form>
+            </footer>
+        </div>
+        <aside id="assistant-sidebar" class="w-80 border-l border-gray-700 bg-gray-900/80 p-6 flex-col hidden absolute top-0 right-0 h-full z-10 backdrop-blur-sm overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-gray-700 pb-2 mb-4">
+                <h2 class="font-console text-xl text-white">ASSISTANT</h2>
+                <button id="close-assistant-button" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="space-y-6 text-sm">
+                <div><h3 class="font-semibold text-blue-400 mb-1">[SYSTEM_STATUS]</h3><p class="text-green-400">All systems operational.</p></div>
+                <div>
+                    <h3 class="font-semibold text-blue-400 mb-2">[DATASET_CONTEXT]</h3>
+                    <input type="file" id="file-input" class="hidden" accept=".txt,.csv,.md,.json">
+                    <button id="upload-button" class="font-console text-sm w-full bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-500 transition-colors">[UPLOAD DATASET]</button>
+                    <div class="mt-2 text-xs text-gray-400">
+                        <span>Status: </span>
+                        <span id="dataset-status" class="text-yellow-400">None</span>
+                        <button id="clear-dataset-button" class="text-red-400 ml-2 hidden">[CLEAR]</button>
+                    </div>
+                     <p class="text-xs text-gray-500 mt-1">Upload .txt, .csv, or .md files for context.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-400 mb-1">[AI_PROFILE]</h3>
+                    <p>Model: Helix AI (v1.5.0-RAG)</p>
+                    <p>Access: <span class="text-amber-400">Domain-Aware (Medical)</span></p>
+                    <p>Persona: Explainable AI (XAI) Assistant</p><p>Core Logic: RAG / XAI Principles</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-400 mb-1">[HELP_TOPICS]</h3>
+                    <ul class="list-none space-y-1 pl-2">
+                        <li>&bull; Ask general medical questions.</li>
+                        <li>&bull; Upload a dataset to query it.</li>
+                        <li>&bull; My answers will include an explanation.</li>
+                        <li>&buli; Non-medical queries will be denied.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-400 mb-1">[QUERY_EXAMPLES]</h3>
+                    <ul class="list-none space-y-1 pl-2 font-mono text-xs">
+                        <li>"Explain DNA replication."</li>
+                        <li>(After upload) "Summarize the abstract."</li>
+                        <li>(After upload) "What was the result?"</li>
+                    </ul>
+                </div>
+                <div class="absolute bottom-6 right-6"><p class="text-xs text-gray-500">SYSTEM_ID: H_AI_775-RAG</p></div>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

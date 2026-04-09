@@ -1,0 +1,91 @@
+/* Base styling */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #030712; /* bg-gray-950 */
+}
+/* Custom font for the "sci-fi" console feel */
+.font-console {
+    font-family: 'Orbitron', sans-serif;
+}
+/* Custom scrollbar for the chat log */
+#chat-log::-webkit-scrollbar {
+    width: 8px;
+}
+#chat-log::-webkit-scrollbar-track {
+    background: #1f2937; /* bg-gray-800 */
+}
+#chat-log::-webkit-scrollbar-thumb {
+    background: #3b82f6; /* bg-blue-500 */
+    border-radius: 4px;
+}
+#chat-log::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa; /* bg-blue-400 */
+}
+
+/* Blinking cursor effect */
+.blinking-cursor {
+    width: 8px;
+    height: 1.2rem;
+    background: #60a5fa; /* bg-blue-400 */
+    display: inline-block;
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Styling for bot messages */
+.message-entry {
+    border-left: 2px solid #3b82f6; /* bg-blue-500 */
+    padding-left: 12px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Styling for user messages */
+.user-message-entry {
+    border-left: 2px solid #9ca3af; /* bg-gray-400 */
+    padding-left: 12px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glassmorphism effect for the container */
+.glass-container {
+    background: rgba(17, 24, 39, 0.6); /* bg-gray-900 with 60% opacity */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(55, 65, 81, 0.5); /* border-gray-700 with 50% opacity */
+}
+
+/* Fade-in/out animations for login */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+.fade-out {
+    animation: fadeOut 0.5s ease-in forwards;
+}
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; display: none; }
+}
+
+/* Ensures the file input is truly hidden */
+#file-input {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
